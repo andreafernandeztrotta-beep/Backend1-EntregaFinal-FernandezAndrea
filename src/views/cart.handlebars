@@ -17,8 +17,9 @@
     {{/each}}
   </div>
 
-  <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+  <div style="margin-top:1.5rem; display:flex; justify-content:flex-end; gap:0.75rem;">
     <button type="button" id="clear-cart" class="btn btn-secondary">Vaciar carrito</button>
+    <a href="/carts/{{cartId}}/checkout" class="btn">Finalizar compra</a>
   </div>
 {{else}}
   <p style="color:#666;">Tu carrito está vacío. <a href="/products" style="color:#8B1A1A;">Ir al catálogo</a></p>

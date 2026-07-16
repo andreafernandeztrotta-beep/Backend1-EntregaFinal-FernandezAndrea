@@ -24,9 +24,12 @@ async function ensureCart(req, res, next) {
   }
 }
 
-// GET / → redirige al catálogo de productos
-router.get("/", (req, res) => {
-  res.redirect("/products");
+// GET / → página de bienvenida
+router.get("/", ensureCart, (req, res) => {
+  res.render("home", {
+    title: "Akkü Studio Lab — Backend API",
+    cartId: req.cartId,
+  });
 });
 
 // GET /products → index.handlebars con paginación, filtros y orden
@@ -88,6 +91,38 @@ router.get("/carts/:cid", async (req, res) => {
     });
   } catch (error) {
     res.status(500).send("Error al cargar el carrito.");
+  }
+});
+
+// GET /carts/:cid/checkout → formulario de datos antes de confirmar la compra
+router.get("/carts/:cid/checkout", async (req, res) => {
+  try {
+    const cart = await CartManager.getCartPopulated(req.params.cid);
+    if (!cart) return res.status(404).send("Carrito no encontrado.");
+    if (!cart.products.length) return res.redirect(`/carts/${req.params.cid}`);
+    res.render("checkout", {
+      title: "Finalizar compra — Akkü Studio Lab",
+      cart,
+      cartId: cart._id,
+    });
+  } catch (error) {
+    res.status(500).send("Error al cargar el checkout.");
+  }
+});
+
+// POST /carts/:cid/checkout → confirma la compra, vacía el carrito y muestra agradecimiento
+router.post("/carts/:cid/checkout", async (req, res) => {
+  try {
+    const { name, email } = req.body;
+    if (!name || !email) return res.status(400).send("Nombre y correo son obligatorios.");
+    await CartManager.clearCart(req.params.cid);
+    res.render("checkoutSuccess", {
+      title: "¡Compra confirmada! — Akkü Studio Lab",
+      name,
+      email,
+    });
+  } catch (error) {
+    res.status(500).send("Error al confirmar la compra.");
   }
 });
 

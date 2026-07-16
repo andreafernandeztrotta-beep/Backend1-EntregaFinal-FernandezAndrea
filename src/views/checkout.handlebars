@@ -1,0 +1,24 @@
+<a href="/carts/{{cartId}}" style="font-size:0.85rem; color:#8B1A1A; text-decoration:none;">← Volver al carrito</a>
+
+<h2 style="margin-top:1rem;">Finalizar compra</h2>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; margin-top:1rem;">
+  <div style="background:white; border-radius:8px; padding:1.25rem; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+    <h3 style="font-size:1rem; margin-bottom:1rem; color:#8B1A1A;">Resumen del pedido</h3>
+    {{#each cart.products}}
+      <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #eee; font-size:0.9rem;">
+        <span>{{this.product.title}} × {{this.quantity}}</span>
+        <span>${{this.product.price}}</span>
+      </div>
+    {{/each}}
+  </div>
+
+  <div style="background:white; border-radius:8px; padding:1.25rem; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+    <h3 style="font-size:1rem; margin-bottom:1rem;">Tus datos</h3>
+    <form method="POST" action="/carts/{{cartId}}/checkout" style="display:flex; flex-direction:column; gap:0.75rem;">
+      <input type="text" name="name" placeholder="Nombre y apellido *" required style="padding:0.6rem 0.75rem; border:1px solid #ddd; border-radius:6px;" />
+      <input type="email" name="email" placeholder="Correo electrónico *" required style="padding:0.6rem 0.75rem; border:1px solid #ddd; border-radius:6px;" />
+      <button type="submit" class="btn" style="margin-top:0.5rem;">Confirmar compra</button>
+    </form>
+  </div>
+</div>
