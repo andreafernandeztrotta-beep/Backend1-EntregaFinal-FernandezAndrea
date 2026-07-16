@@ -1,0 +1,75 @@
+<h2>Productos en Tiempo Real</h2>
+<p style="color: #666; font-size: 0.9rem; margin-bottom: 1.5rem;">
+  La lista se actualiza automáticamente cada vez que se agrega o elimina un producto.
+</p>
+
+<style>
+  .rt-input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 100%;
+    outline: none;
+  }
+  .rt-input:focus { border-color: #8B1A1A; }
+  .product-card {
+    background: white;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-card span { font-size: 0.75rem; color: #999; }
+  .product-card strong { font-size: 0.95rem; }
+</style>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+  <!-- Lista de productos -->
+  <div>
+    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: #8B1A1A;">Lista de productos</h3>
+    <div id="productList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+      <p style="color: #999;">Conectando...</p>
+    </div>
+  </div>
+
+  <!-- Formularios -->
+  <div>
+
+    <!-- Agregar -->
+    <div style="background: white; border-radius: 8px; padding: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 1.5rem;">
+      <h3 style="margin-bottom: 1rem; font-size: 1rem;">Agregar producto</h3>
+      <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+        <input id="inp-title"       class="rt-input" placeholder="Título *" />
+        <input id="inp-description" class="rt-input" placeholder="Descripción *" />
+        <input id="inp-code"        class="rt-input" placeholder="Código *" />
+        <input id="inp-price"       class="rt-input" placeholder="Precio *" type="number" />
+        <input id="inp-stock"       class="rt-input" placeholder="Stock *" type="number" />
+        <input id="inp-category"    class="rt-input" placeholder="Categoría *" />
+        <button id="btn-add" style="background:#8B1A1A; color:white; border:none; padding:0.6rem 1rem; border-radius:6px; cursor:pointer; font-size:0.9rem;">
+          Agregar producto
+        </button>
+        <p id="msg-add" style="font-size:0.8rem; color:green; display:none;"></p>
+      </div>
+    </div>
+
+    <!-- Eliminar -->
+    <div style="background: white; border-radius: 8px; padding: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08);">
+      <h3 style="margin-bottom: 1rem; font-size: 1rem;">Eliminar producto</h3>
+      <div style="display: flex; gap: 0.5rem;">
+        <input id="inp-delete-id" class="rt-input" placeholder="ID del producto" style="flex:1;" />
+        <button id="btn-delete" style="background:#1a1a1a; color:white; border:none; padding:0.6rem 1rem; border-radius:6px; cursor:pointer; font-size:0.9rem; white-space:nowrap;">
+          Eliminar
+        </button>
+      </div>
+      <p id="msg-delete" style="font-size:0.8rem; color:red; margin-top:0.5rem; display:none;"></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

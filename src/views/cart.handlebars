@@ -1,0 +1,30 @@
+<h2>Mi Carrito</h2>
+
+{{#if cart.products.length}}
+  <div style="display:flex; flex-direction:column; gap:0.75rem;">
+    {{#each cart.products}}
+      <div class="cart-item" data-pid="{{this.product._id}}" style="background:white; border-radius:8px; padding:1rem; box-shadow:0 1px 4px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <strong>{{this.product.title}}</strong><br />
+          <span style="font-size:0.8rem; color:#666;">${{this.product.price}} c/u</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <input type="number" min="1" class="qty-input" value="{{this.quantity}}" style="width:60px; padding:0.4rem; border:1px solid #ddd; border-radius:6px;" />
+          <button type="button" class="btn btn-outline update-qty">Actualizar</button>
+          <button type="button" class="btn btn-secondary remove-item">Eliminar</button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+    <button type="button" id="clear-cart" class="btn btn-secondary">Vaciar carrito</button>
+  </div>
+{{else}}
+  <p style="color:#666;">Tu carrito está vacío. <a href="/products" style="color:#8B1A1A;">Ir al catálogo</a></p>
+{{/if}}
+
+<p id="cart-msg" style="font-size:0.85rem; color:green; margin-top:1rem; display:none;"></p>
+
+<script>window.__cartId = "{{cartId}}";</script>
+<script src="/js/cart.js"></script>

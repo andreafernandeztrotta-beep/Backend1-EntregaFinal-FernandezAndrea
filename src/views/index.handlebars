@@ -1,0 +1,53 @@
+<h2>Catálogo de Productos</h2>
+
+<form method="GET" action="/products" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem; background:white; padding:1rem; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+  <input
+    type="text"
+    name="query"
+    value="{{query}}"
+    placeholder="Categoría, 'available' o 'unavailable'"
+    style="flex:1; min-width:220px; padding:0.5rem 0.75rem; border:1px solid #ddd; border-radius:6px;"
+  />
+  <select name="sort" style="padding:0.5rem 0.75rem; border:1px solid #ddd; border-radius:6px;">
+    <option value="">Sin orden</option>
+    <option value="asc" {{#if sortAsc}}selected{{/if}}>Precio: menor a mayor</option>
+    <option value="desc" {{#if sortDesc}}selected{{/if}}>Precio: mayor a menor</option>
+  </select>
+  <button type="submit" class="btn">Filtrar</button>
+</form>
+
+{{#if products.length}}
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:1.25rem;">
+    {{#each products}}
+      <div style="background:white; border-radius:8px; padding:1rem; box-shadow:0 1px 4px rgba(0,0,0,0.08); display:flex; flex-direction:column; gap:0.5rem;">
+        <strong>{{this.title}}</strong>
+        <span style="font-size:0.8rem; color:#666;">{{this.category}}</span>
+        <span style="font-size:1.1rem; font-weight:600; color:#8B1A1A;">${{this.price}}</span>
+        <span style="font-size:0.75rem; color:{{#if this.status}}green{{else}}#999{{/if}};">
+          {{#if this.status}}✓ Disponible{{else}}✗ No disponible{{/if}} · Stock: {{this.stock}}
+        </span>
+        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+          <a href="/products/{{this._id}}" class="btn btn-outline" style="flex:1; text-align:center;">Ver detalle</a>
+          <button type="button" class="btn add-to-cart" data-pid="{{this._id}}" style="flex:1;">Agregar</button>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem;">
+    <div>
+      {{#if hasPrevPage}}<a href="{{prevLink}}" class="btn btn-secondary">← Anterior</a>{{/if}}
+    </div>
+    <span style="font-size:0.85rem; color:#666;">Página {{page}} de {{totalPages}}</span>
+    <div>
+      {{#if hasNextPage}}<a href="{{nextLink}}" class="btn btn-secondary">Siguiente →</a>{{/if}}
+    </div>
+  </div>
+{{else}}
+  <p style="color:#666; margin-top:1rem;">No se encontraron productos.</p>
+{{/if}}
+
+<p id="add-msg" style="font-size:0.85rem; color:green; margin-top:1rem; display:none;"></p>
+
+<script>window.__cartId = "{{cartId}}";</script>
+<script src="/js/products.js"></script>

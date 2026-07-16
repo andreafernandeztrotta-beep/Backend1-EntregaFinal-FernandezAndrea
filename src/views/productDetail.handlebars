@@ -1,0 +1,29 @@
+<a href="/products" style="font-size:0.85rem; color:#8B1A1A; text-decoration:none;">← Volver al catálogo</a>
+
+<div style="background:white; border-radius:8px; padding:1.5rem; margin-top:1rem; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+  <h2 style="margin-bottom:0.5rem;">{{product.title}}</h2>
+  <span style="font-size:0.85rem; color:#666;">Categoría: {{product.category}} · Código: {{product.code}}</span>
+
+  <p style="margin:1rem 0; color:#333;">{{product.description}}</p>
+
+  <div style="display:flex; gap:2rem; align-items:center; margin-bottom:1rem;">
+    <span style="font-size:1.5rem; font-weight:700; color:#8B1A1A;">${{product.price}}</span>
+    <span style="font-size:0.85rem; color:{{#if product.status}}green{{else}}#999{{/if}};">
+      {{#if product.status}}✓ Disponible{{else}}✗ No disponible{{/if}} · Stock: {{product.stock}}
+    </span>
+  </div>
+
+  {{#if product.thumbnails.length}}
+    <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+      {{#each product.thumbnails}}
+        <img src="{{this}}" alt="{{../product.title}}" style="width:100px; height:100px; object-fit:cover; border-radius:6px;" />
+      {{/each}}
+    </div>
+  {{/if}}
+
+  <button type="button" class="btn add-to-cart" data-pid="{{product._id}}">Agregar al carrito</button>
+  <p id="add-msg" style="font-size:0.85rem; color:green; margin-top:0.75rem; display:none;"></p>
+</div>
+
+<script>window.__cartId = "{{cartId}}";</script>
+<script src="/js/products.js"></script>
